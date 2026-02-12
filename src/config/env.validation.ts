@@ -11,4 +11,5 @@ export default Joi.object({
   DB_NAME: Joi.string().required(),
   DB_SYNCHRONIZE: Joi.boolean().default(false),
   DB_AUTO_LOAD_ENTITIES: Joi.boolean().default(true),
+  JWT_SECRET: Joi.string().required(),
 });

@@ -4,6 +4,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import appConfig from "./config/app.config";
+import authConfig from "./config/auth.config";
 import databaseConfig from "./config/database.config";
 import envValidation from "./config/env.validation";
 import { UserModule } from "./users/user.module";
@@ -15,7 +16,7 @@ const nodeEnv = process.env.NODE_ENV || "development";
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: !nodeEnv ? ".env" : `.env.${nodeEnv.trim().toLowerCase()}`,
-      load: [appConfig, databaseConfig],
+      load: [appConfig, databaseConfig, authConfig],
       validationSchema: envValidation,
     }),
     TypeOrmModule.forRootAsync({
