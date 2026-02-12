@@ -53,8 +53,14 @@ export class MusicFile {
   @Column()
   filePath: string;
 
+  @Column()
+  musicUrl: string;
+
   @Column({ nullable: true })
   coverArt: string;
+
+  @Column({ nullable: true })
+  coverArtUrl: string;
 
   @Column()
   userId: string;

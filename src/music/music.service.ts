@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { InjectRepository } from "@nestjs/typeorm";
 import * as fs from "fs";
 import path from "path";
@@ -10,10 +11,16 @@ import { MusicFile } from "./entities/music.entity";
 
 @Injectable()
 export class MusicService {
+  private readonly baseUrl: string;
+
   constructor(
     @InjectRepository(MusicFile)
     private readonly musicFileRepository: Repository<MusicFile>,
-  ) {}
+    private readonly configService: ConfigService,
+  ) {
+    this.baseUrl =
+      this.configService.get<string>("app.baseUrl") || "http://localhost:3000";
+  }
 
   async uploadMusic(
     file: Express.Multer.File,
@@ -29,6 +36,8 @@ export class MusicService {
     }
 
     try {
+      const musicUrl = `${this.baseUrl}/uploads/music/${file.filename}`;
+
       const musicFile = this.musicFileRepository.create({
         fileName: file.filename,
         originalName: file.originalname,
@@ -41,6 +50,7 @@ export class MusicService {
         size: file.size,
         format: "mp3",
         filePath: file.path,
+        musicUrl: musicUrl,
         user: user,
         userId: user.id,
       });
@@ -77,7 +87,10 @@ export class MusicService {
         fs.unlinkSync(music.coverArt);
       }
 
+      const coverArtUrl = `${this.baseUrl}/uploads/music/cover/${file.filename}`;
+
       music.coverArt = file.path;
+      music.coverArtUrl = coverArtUrl;
       const updatedMusic = await this.musicFileRepository.save(music);
       return new MusicResponseDto(updatedMusic);
     } catch (error) {

@@ -1,8 +1,7 @@
 import { BadRequestException } from "@nestjs/common";
 import { Request } from "express";
 import { diskStorage, FileFilterCallback } from "multer";
-import { extname } from "path";
-import { join } from "path/win32";
+import { extname, join } from "path";
 
 export const mp3FileFilter = (
   _req: Request,

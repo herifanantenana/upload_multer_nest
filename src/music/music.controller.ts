@@ -79,7 +79,7 @@ export class MusicController {
     return { ...result, currentPage: page };
   }
 
-  @Get(":id")
+  @Get("find/:id")
   async getMusicById(
     @Param("id") id: string,
     @CurrentUser() user: User,

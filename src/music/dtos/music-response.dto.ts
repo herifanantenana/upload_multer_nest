@@ -42,6 +42,12 @@ export class MusicResponseDto {
   coverArt: string;
 
   @Expose()
+  musicUrl: string;
+
+  @Expose()
+  coverArtUrl: string;
+
+  @Expose()
   userId: string;
 
   @Expose()

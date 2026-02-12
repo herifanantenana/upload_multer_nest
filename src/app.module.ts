@@ -1,6 +1,8 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
+import { ServeStaticModule } from "@nestjs/serve-static";
 import { TypeOrmModule } from "@nestjs/typeorm";
+import { join } from "path";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { AuthModule } from "./auth/auth.module";
@@ -15,6 +17,15 @@ const nodeEnv = process.env.NODE_ENV || "development";
 
 @Module({
   imports: [
+    ServeStaticModule.forRoot({
+      rootPath: join(process.cwd(), "uploads"),
+      serveRoot: "/uploads",
+      serveStaticOptions: {
+        index: false,
+        fallthrough: false,
+        redirect: false,
+      },
+    }),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: !nodeEnv ? ".env" : `.env.${nodeEnv.trim().toLowerCase()}`,
