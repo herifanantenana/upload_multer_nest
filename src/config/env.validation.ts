@@ -12,4 +12,5 @@ export default Joi.object({
   DB_SYNCHRONIZE: Joi.boolean().default(false),
   DB_AUTO_LOAD_ENTITIES: Joi.boolean().default(true),
   JWT_SECRET: Joi.string().required(),
+  UPLOAD_DIR: Joi.string().default("./uploads"),
 });

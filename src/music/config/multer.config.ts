@@ -5,6 +5,7 @@ import { extname } from "path";
 import { join } from "path/win32";
 
 export const mp3FileFilter = (
+  _req: Request,
   file: Express.Multer.File,
   cb: FileFilterCallback,
 ): void => {
@@ -28,6 +29,7 @@ export const mp3FileFilter = (
 };
 
 export const imageFileFilter = (
+  _req: Request,
   file: Express.Multer.File,
   cb: FileFilterCallback,
 ) => {

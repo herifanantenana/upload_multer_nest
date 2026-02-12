@@ -8,6 +8,7 @@ import appConfig from "./config/app.config";
 import authConfig from "./config/auth.config";
 import databaseConfig from "./config/database.config";
 import envValidation from "./config/env.validation";
+import { MusicModule } from "./music/music.module";
 import { UserModule } from "./users/user.module";
 
 const nodeEnv = process.env.NODE_ENV || "development";
@@ -38,6 +39,7 @@ const nodeEnv = process.env.NODE_ENV || "development";
     }),
     UserModule,
     AuthModule,
+    MusicModule,
   ],
   controllers: [AppController],
   providers: [AppService],
