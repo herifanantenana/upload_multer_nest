@@ -22,6 +22,8 @@ export class AuthService {
       return new AuthResponseDto(userResponse, token);
     } catch (error) {
       if (error instanceof ConflictException) throw error;
+      console.log(error);
+
       throw new ConflictException("Registration failed. Please try again.");
     }
   }

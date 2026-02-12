@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from "@nestjs/config";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
+import { AuthModule } from "./auth/auth.module";
 import appConfig from "./config/app.config";
 import authConfig from "./config/auth.config";
 import databaseConfig from "./config/database.config";
@@ -36,6 +37,7 @@ const nodeEnv = process.env.NODE_ENV || "development";
       }),
     }),
     UserModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

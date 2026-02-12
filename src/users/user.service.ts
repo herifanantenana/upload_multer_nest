@@ -28,31 +28,17 @@ export class UserService {
 
     return user;
   }
-
-  async findByEmail(email: string): Promise<User> {
-    const user = await this.userRepository.findOne({
+  async findByEmail(email: string): Promise<User | null> {
+    return await this.userRepository.findOne({
       where: { email, isActive: true },
       select: ["id", "email", "username", "firstName", "lastName", "createdAt"],
     });
-
-    if (!user) {
-      throw new NotFoundException("User not found");
-    }
-
-    return user;
   }
-
-  async findByUsername(username: string): Promise<User> {
-    const user = await this.userRepository.findOne({
+  async findByUsername(username: string): Promise<User | null> {
+    return await this.userRepository.findOne({
       where: { username, isActive: true },
       select: ["id", "email", "username", "firstName", "lastName", "createdAt"],
     });
-
-    if (!user) {
-      throw new NotFoundException("User not found");
-    }
-
-    return user;
   }
 
   async create(userData: Partial<User>): Promise<User> {

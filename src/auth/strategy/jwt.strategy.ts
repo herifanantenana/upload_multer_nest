@@ -15,7 +15,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private readonly authService: AuthService,
     private readonly configService: ConfigService,
   ) {
-    const secretOrKey = configService.get<string>("auth.jwtSecret") || "";
+    const secretOrKey = configService.get<string>("auth.secret") || "";
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
