@@ -6,6 +6,7 @@ import { AppService } from "./app.service";
 import appConfig from "./config/app.config";
 import databaseConfig from "./config/database.config";
 import envValidation from "./config/env.validation";
+import { UserModule } from "./users/user.module";
 
 const nodeEnv = process.env.NODE_ENV || "development";
 
@@ -33,6 +34,7 @@ const nodeEnv = process.env.NODE_ENV || "development";
         database: configService.get<string>("database.name"),
       }),
     }),
+    UserModule,
   ],
   controllers: [AppController],
   providers: [AppService],
