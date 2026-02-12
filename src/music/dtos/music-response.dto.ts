@@ -42,7 +42,7 @@ export class MusicResponseDto {
   coverArt: string;
 
   @Expose()
-  userId: number;
+  userId: string;
 
   @Expose()
   @Transform(({ value }) => parseFloat((value / (1024 * 1024)).toFixed(2)))

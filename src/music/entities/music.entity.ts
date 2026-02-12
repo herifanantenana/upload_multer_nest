@@ -20,6 +20,9 @@ export class MusicFile {
   @Column()
   originalName: string;
 
+  @Column()
+  artist: string;
+
   @Column({ nullable: true })
   title: string;
 
@@ -27,7 +30,7 @@ export class MusicFile {
   album: string;
 
   @Column({ nullable: true })
-  year: string;
+  year: number;
 
   @Column({ nullable: true })
   genre: string;
